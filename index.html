@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom Crypto | Next-Gen Crypto Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #ff6b6b;
+            --dark: #121a2b;
+            --light: #f8f9ff;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(79, 84, 200, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(143, 148, 251, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+        
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(18, 26, 43, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            border-radius: 50%;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 2px solid var(--accent);
+        }
+        
+        .logo img {
+            display: block;
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            margin-left: 15px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+            padding-top: 100px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(90deg, #fff, #8f94fb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        
+        .btn-social {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            border: 2px solid;
+        }
+        
+        .btn-twitter {
+            border-color: #1DA1F2;
+            color: #1DA1F2;
+            background: rgba(29, 161, 242, 0.1);
+        }
+        
+        .btn-twitter:hover {
+            background: #1DA1F2;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(29, 161, 242, 0.4);
+        }
+        
+        .btn-telegram {
+            border-color: #0088cc;
+            color: #0088cc;
+            background: rgba(0, 136, 204, 0.1);
+        }
+        
+        .btn-telegram:hover {
+            background: #0088cc;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.4);
+        }
+        
+        .btn-contract {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(255, 107, 107, 0.1);
+        }
+        
+        .btn-contract:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40%;
+            max-width: 600px;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+        }
+        
+        .features {
+            padding: 100px 5%;
+            background: rgba(10, 15, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: rgba(30, 36, 58, 0.6);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(143, 148, 251, 0.4);
+            background: rgba(30, 36, 58, 0.8);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            border-radius: 50%;
+            font-size: 2rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            background: rgba(10, 15, 30, 0.8);
+        }
+        
+        .footer-logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo {
+            border-radius: 50%;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 2px solid var(--accent);
+        }
+        
+        .footer-logo img {
+            display: block;
+            width: 96px;
+            height: 96px;
+            object-fit: cover;
+        }
+        
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .disclaimer {
+            max-width: 800px;
+            margin: 30px auto 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 107, 107, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Contract Modal */
+        .contract-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: #1e243a;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #4e54c8;
+        }
+        
+        .contract-address {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive design */
+        @media (min-width: 769px) {
+            .logo img {
+                width: 96px;
+                height: 96px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 150px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                padding-top: 50px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-image {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 80%;
+                margin-top: 50px;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo-text {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 1rem 5%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn-social {
+                width: 100%;
+            }
+            
+            .logo img {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <img src="https://i.imgur.com/kylffoS_d.jpeg" alt="Tom Crypto Logo">
+            </div>
+            <div class="logo-text">Tom Crypto</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Revolutionizing Crypto Trading with AI Power</h1>
+            <p>Tom Crypto combines cutting-edge AI technology with blockchain to deliver unparalleled trading insights and automated strategies. Join the future of crypto trading today.</p>
+            
+            <div class="hero-buttons">
+                <a href="https://twitter.com" target="_blank" class="btn-social btn-twitter">
+                    <i class="fab fa-twitter"></i> Twitter
+                </a>
+                <a href="https://t.me/+gxvW5_L4P3c2Nzgxw" target="_blank" class="btn-social btn-telegram">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <button class="btn-social btn-contract" id="contractBtn">
+                    <i class="fas fa-file-contract"></i> Contract Address
+                </button>
+            </div>
+        </div>
+        
+        <div class="hero-image floating">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cpath fill='%234e54c8' d='M400,100 Q550,150 550,300 Q550,450 400,500 Q250,450 250,300 Q250,150 400,100 Z'/%3E%3Ccircle cx='400' cy='300' r='100' fill='%238f94fb'/%3E%3Ccircle cx='400' cy='300' r='60' fill='%23ffffff'/%3E%3Cpath fill='%23ff6b6b' d='M350,280 L400,330 L450,280 Z'/%3E%3C/svg%3E" alt="Tom Crypto AI Visualization">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Choose Tom Crypto?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered Analysis</h3>
+                <p>Our advanced AI algorithms analyze market trends 24/7 to identify profitable opportunities before they happen.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Lightning Fast Execution</h3>
+                <p>Execute trades at lightning speed with our optimized trading engine that minimizes slippage and maximizes profits.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure & Transparent</h3>
+                <p>Built on blockchain technology with transparent, auditable transactions and military-grade security protocols.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Automated Strategies</h3>
+                <p>Create and deploy custom trading strategies without any coding knowledge. Our intuitive interface makes it simple.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Real-time Analytics</h3>
+                <p>Access comprehensive analytics dashboards with real-time data visualization to track performance and optimize strategies.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h3>Multi-chain Support</h3>
+                <p>Trade across multiple blockchain networks with a single interface. Ethereum, Solana, BSC, and more supported.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo-container">
+            <div class="footer-logo">
+                <img src="https://i.imgur.com/kylffoS_d.jpeg" alt="Tom Crypto Logo">
+            </div>
+        </div>
+        
+        <div class="social-buttons">
+            <a href="https://twitter.com" target="_blank" class="btn-social btn-twitter">
+                <i class="fab fa-twitter"></i> Twitter
+            </a>
+            <a href="https://t.me/+gxvW5_L4P3c2Nzgxw" target="_blank" class="btn-social btn-telegram">
+                <i class="fab fa-telegram"></i> Telegram
+            </a>
+            <button class="btn-social btn-contract" id="footerContractBtn">
+                <i class="fas fa-file-contract"></i> Contract Address
+            </button>
+        </div>
+        
+        <div class="disclaimer">
+            Disclaimer: Tom Crypto is a cryptocurrency project with inherent risks. Crypto investments are volatile and can result in loss of capital. Always do your own research and invest responsibly. Not financial advice.
+        </div>
+    </footer>
+
+    <!-- Contract Address Modal -->
+    <div id="contractModal" class="contract-modal">
+        <div class="modal-content">
+            <h3>Contract Address</h3>
+            <p>Please connect your wallet to view the contract address</p>
+            <div class="contract-address" id="contractAddressDisplay">
+                Your contract address will appear here
+            </div>
+            <button id="copyContractBtn" class="btn-social btn-twitter" style="width: 100%; margin-top: 15px;">
+                <i class="fas fa-copy"></i> Copy to Clipboard
+            </button>
+            <button id="closeModalBtn" class="btn-social btn-contract" style="width: 100%; margin-top: 15px;">
+                <i class="fas fa-times"></i> Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Contract Address functionality
+        const contractBtn = document.getElementById('contractBtn');
+        const footerContractBtn = document.getElementById('footerContractBtn');
+        const contractModal = document.getElementById('contractModal');
+        const copyContractBtn = document.getElementById('copyContractBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const contractAddressDisplay = document.getElementById('contractAddressDisplay');
+        
+        // Show modal
+        contractBtn.addEventListener('click', () => {
+            contractModal.style.display = 'flex';
+        });
+        
+        footerContractBtn.addEventListener('click', () => {
+            contractModal.style.display = 'flex';
+        });
+        
+        // Copy contract address
+        copyContractBtn.addEventListener('click', () => {
+            const contractAddress = contractAddressDisplay.textContent;
+            navigator.clipboard.writeText(contractAddress)
+                .then(() => {
+                    copyContractBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    setTimeout(() => {
+                        copyContractBtn.innerHTML = '<i class="fas fa-copy"></i> Copy to Clipboard';
+                    }, 2000);
+                });
+        });
+        
+        // Close modal
+        closeModalBtn.addEventListener('click', () => {
+            contractModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === contractModal) {
+                contractModal.style.display = 'none';
+            }
+        });
+        
+        // Simulate contract address loading
+        setTimeout(() => {
+            contractAddressDisplay.textContent = "0x742d35Cc6634C0532925a3b844Bc454e4438f44e";
+            contractAddressDisplay.style.color = "#4e54c8";
+            contractAddressDisplay.style.fontWeight = "bold";
+        }, 1000);
+    </script>
+</body>
+</html>
